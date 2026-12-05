@@ -1,18 +1,20 @@
 {
   "name": "22.1_Excalidraw",
   "private": true,
-  "scripts": {
+ "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "start": "turbo run start",
+    "dev:web": "turbo run dev --filter=web",
+    "dev:http": "turbo run dev --filter=http-server",
+    "dev:ws": "turbo run dev --filter=ws-server"
   },
   "devDependencies": {
     "prettier": "3.9.6",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
+  
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=24"
