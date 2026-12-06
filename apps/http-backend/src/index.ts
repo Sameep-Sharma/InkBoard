@@ -1,10 +1,11 @@
 import express from "express";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { middleware } from "./middlewares/tokenDecoder.js";
+
 
 const app = express();
 app.use(express.json());
-
-
 
 app.post("/signup", async (req, res) => {
   const username = req.body.username;
@@ -45,22 +46,21 @@ app.post("/signin", async (req, res) => {
     return res.status(401).json({ message: "Invalid username or password" });
   }
 
-  //if we get here, the user is authenticated
-  return res.json({ message: "Signin successful" });
-});
-
-
-app.post("/create-room", async (req, res) => {
-  const roomName = req.body.roomName;
-  //TODO: Add Zod schema validation for roomName
-
-  await prisma.room.create({
-    data: {
-      name: roomName,
-    },
+  //generate and return a jwt token
+  const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET!, {
+    expiresIn: "1h",
   });
 
-  return res.json({ message: "Room created successfully" });
-}); 
+  //if we get here, the user is authenticated
+  return res.json({ token });
+});
+
+app.post("/room", middleware, async (req, res) => {
+  //db call
+
+  res.json({
+    roomId: "123",
+  })
+});
 
 app.listen(8000);
