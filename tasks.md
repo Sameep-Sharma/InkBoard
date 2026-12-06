@@ -1,5 +1,7 @@
 # Project tasks
 
+## Day 1
+
 ## Completed
 
 - [x] Initialized an empty Turborepo.
@@ -12,7 +14,9 @@
 - [x] Updated the Turbo config in both projects (optional).
 - [x] Initialized an HTTP server and a WebSocket server.
 
-## Remaining
+## Day 2
+
+## Compelted
 
 - [ ] Write the signup, signin, and create-room endpoints.
 - [ ] Write middleware to decode the token and protect the create-room endpoint.
