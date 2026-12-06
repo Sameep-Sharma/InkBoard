@@ -20,6 +20,6 @@
 
 - [x] Write the signup, signin, and create-room endpoints.
 - [x] Write middleware to decode the token and protect the create-room endpoint.
-- [ ] Decode the token in the WebSocket server as well. For now, send the token to the WebSocket server as a query parameter.
+- [x] Decode the token in the WebSocket server as well. For now, send the token to the WebSocket server as a query parameter.
 - [ ] Initialize a new `db` package and write the project schema there.
 - [ ] Import the `db` package in the HTTP layer and start storing data in the database.
