@@ -2,7 +2,12 @@ import express from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { middleware } from "./middlewares/tokenDecoder.js";
-
+import { JWT_SECRET } from "@repo/backend-common/config";
+import {
+  createUserSchema,
+  CreateRoomSchema,
+  SignInSchema,
+} from "@repo/common/types";
 
 const app = express();
 app.use(express.json());
@@ -11,7 +16,20 @@ app.post("/signup", async (req, res) => {
   const username = req.body.username;
   const password = req.body.password;
 
-  //TODO: Add Zod schema validation for username and password
+  const data = createUserSchema.safeParse(req.body);
+
+  if (!data.success) {
+    res.json({
+      message: "Incorrect data ",
+    });
+    return;
+  }
+
+  if (typeof username !== "string" || typeof password !== "string") {
+    return res
+      .status(400)
+      .json({ message: "Username and password are required" });
+  }
 
   //hash the password
 
@@ -28,7 +46,21 @@ app.post("/signup", async (req, res) => {
 app.post("/signin", async (req, res) => {
   const username = req.body.username;
   const password = req.body.password;
-  //TODO: Add Zod schema validation for username and password
+
+  const data = SignInSchema.safeParse(req.body);
+
+  if (!data.success) {
+    res.json({
+      message: "Incorrect data ",
+    });
+    return;
+  }
+
+  if (typeof username !== "string" || typeof password !== "string") {
+    return res
+      .status(400)
+      .json({ message: "Username and password are required" });
+  }
 
   //check if user exists
   const user = await prisma.user.findUnique({
@@ -47,7 +79,7 @@ app.post("/signin", async (req, res) => {
   }
 
   //generate and return a jwt token
-  const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET!, {
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, {
     expiresIn: "1h",
   });
 
@@ -56,11 +88,19 @@ app.post("/signin", async (req, res) => {
 });
 
 app.post("/room", middleware, async (req, res) => {
+  const data = CreateRoomSchema.safeParse(req.body);
+
+  if (!data.success) {
+    res.json({
+      message: "Incorrect data ",
+    });
+    return;
+  }
   //db call
 
   res.json({
     roomId: "123",
-  })
+  });
 });
 
 app.listen(8000);
