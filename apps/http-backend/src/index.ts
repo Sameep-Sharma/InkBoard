@@ -8,59 +8,52 @@ import {
   CreateRoomSchema,
   SignInSchema,
 } from "@repo/common/types";
+import { prisma } from "@repo/db/client";
 
 const app = express();
 app.use(express.json());
 
 app.post("/signup", async (req, res) => {
-  const username = req.body.username;
-  const password = req.body.password;
+  const parsedData = createUserSchema.safeParse(req.body);
 
-  const data = createUserSchema.safeParse(req.body);
-
-  if (!data.success) {
-    res.json({
+  if (!parsedData.success) {
+    return res.status(400).json({
       message: "Incorrect data ",
     });
-    return;
   }
 
-  if (typeof username !== "string" || typeof password !== "string") {
-    return res
-      .status(400)
-      .json({ message: "Username and password are required" });
-  }
-
-  //hash the password
+  const { username, email, password, name } = parsedData.data;
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  await prisma.user.create({
-    data: {
-      username,
-      hashedPassword,
-    },
-  });
-});
-
-app.post("/signin", async (req, res) => {
-  const username = req.body.username;
-  const password = req.body.password;
-
-  const data = SignInSchema.safeParse(req.body);
-
-  if (!data.success) {
-    res.json({
-      message: "Incorrect data ",
+  try {
+    await prisma.user.create({
+      data: {
+        username,
+        email,
+        name,
+        hashedPassword,
+      },
+    });
+  } catch (error: any) {
+    res.status(411).json({
+      message: error.message,
     });
     return;
   }
+  return res.status(201).json({ message: "User Created" });
+});
 
-  if (typeof username !== "string" || typeof password !== "string") {
-    return res
-      .status(400)
-      .json({ message: "Username and password are required" });
+app.post("/signin", async (req, res) => {
+  const data = SignInSchema.safeParse(req.body);
+
+  if (!data.success) {
+    return res.status(400).json({
+      message: "Incorrect data ",
+    });
   }
+
+  const { username, password } = data.data;
 
   //check if user exists
   const user = await prisma.user.findUnique({
@@ -88,19 +81,34 @@ app.post("/signin", async (req, res) => {
 });
 
 app.post("/room", middleware, async (req, res) => {
-  const data = CreateRoomSchema.safeParse(req.body);
+  const parsedData = CreateRoomSchema.safeParse(req.body);
 
-  if (!data.success) {
+  if (!parsedData.success) {
     res.json({
       message: "Incorrect data ",
     });
     return;
   }
-  //db call
-
-  res.json({
-    roomId: "123",
+  //@ts-ignore
+  const userId = req.userId;
+  try {
+    const room  = await prisma.room.create({
+    data: {
+      slug: parsedData.data.name,
+      adminId:userId
+    },
   });
+  res.json({
+    roomId: room.id,
+  });
+  } 
+  catch (error) {
+    res.json({
+      message:"Room already exists"
+    })
+  }
+
+  
 });
 
 app.listen(8000);

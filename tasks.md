@@ -16,3 +16,8 @@
 - [x] Import the `db` package in the HTTP layer and start storing data in the database.
 - [x] Write the `common` package and move the types there. Import the types in both the HTTP and WebSocket servers.
 - [x] Define the schema in schema.prisma.
+- [x] Complete the HTTP backend routes.
+- [ ] Write the WS layer room management, broadcast messages.
+- [ ] HTTP route to get last 50 chats.
+- [ ] Frontend.
+

@@ -6,8 +6,8 @@
     "dev": "turbo run dev",
     "start": "turbo run start",
     "dev:web": "turbo run dev --filter=web",
-    "dev:http": "turbo run dev --filter=http-server",
-    "dev:ws": "turbo run dev --filter=ws-server"
+    "dev:http": "turbo run dev --filter=http-backend",
+    "dev:ws": "turbo run dev --filter=ws-backend"
   },
   "devDependencies": {
     "@prisma/prisma7": "^7.10.1",
