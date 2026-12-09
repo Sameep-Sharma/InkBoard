@@ -1,9 +1,5 @@
 # Project tasks
 
-## Day 1
-
-## Completed
-
 - [x] Initialized an empty Turborepo.
 - [x] Deleted the docs app.
 - [x] Added `http-server` and `ws-server`.
@@ -13,13 +9,10 @@
 - [x] Added `build`, `dev`, and `start` scripts to both projects.
 - [x] Updated the Turbo config in both projects (optional).
 - [x] Initialized an HTTP server and a WebSocket server.
-
-## Day 2
-
-## Compelted
-
 - [x] Write the signup, signin, and create-room endpoints.
 - [x] Write middleware to decode the token and protect the create-room endpoint.
 - [x] Decode the token in the WebSocket server as well. For now, send the token to the WebSocket server as a query parameter.
-- [ ] Initialize a new `db` package and write the project schema there.
-- [ ] Import the `db` package in the HTTP layer and start storing data in the database.
+- [x] Initialize a new `db` package and write the project schema there.
+- [x] Import the `db` package in the HTTP layer and start storing data in the database.
+- [x] Write the `common` package and move the types there. Import the types in both the HTTP and WebSocket servers.
+- [x] Define the schema in schema.prisma.

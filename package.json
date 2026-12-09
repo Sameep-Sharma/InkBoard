@@ -1,7 +1,7 @@
 {
   "name": "22.1_Excalidraw",
   "private": true,
- "scripts": {
+  "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "start": "turbo run start",
@@ -10,13 +10,19 @@
     "dev:ws": "turbo run dev --filter=ws-server"
   },
   "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
     "prettier": "3.9.6",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
-  
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=24"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
   }
 }
