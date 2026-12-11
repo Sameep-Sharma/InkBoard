@@ -92,23 +92,37 @@ app.post("/room", middleware, async (req, res) => {
   //@ts-ignore
   const userId = req.userId;
   try {
-    const room  = await prisma.room.create({
-    data: {
-      slug: parsedData.data.name,
-      adminId:userId
-    },
-  });
-  res.json({
-    roomId: room.id,
-  });
-  } 
-  catch (error) {
+    const room = await prisma.room.create({
+      data: {
+        slug: parsedData.data.name,
+        adminId: userId,
+      },
+    });
     res.json({
-      message:"Room already exists"
-    })
+      roomId: room.id,
+    });
+  } catch (error) {
+    res.json({
+      message: "Room already exists",
+    });
   }
+});
 
-  
+app.get("/chats/:roomId", (req, res) => {
+  const roomId = Number(req.params.roomId)
+  const messages = prisma.chat.findMany({
+    where: {
+      roomId: Number(roomId),
+    },
+    orderBy: {
+      id: "desc",
+    },
+    take: 50,
+  });
+
+  res.json({
+    messages,
+  });
 });
 
 app.listen(8000);
