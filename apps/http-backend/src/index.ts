@@ -108,9 +108,9 @@ app.post("/room", middleware, async (req, res) => {
   }
 });
 
-app.get("/chats/:roomId", (req, res) => {
+app.get("/chats/:roomId", async (req, res) => {
   const roomId = Number(req.params.roomId)
-  const messages = prisma.chat.findMany({
+  const messages = await prisma.chat.findMany({
     where: {
       roomId: Number(roomId),
     },
@@ -122,6 +122,19 @@ app.get("/chats/:roomId", (req, res) => {
 
   res.json({
     messages,
+  });
+});
+
+app.get("/room/:slug", async (req, res) => {
+  const slug = req.params.slug
+  const room = await prisma.room.findFirst({
+    where: {
+      slug,
+    }
+  });
+
+  res.json({
+    room,
   });
 });
 
