@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/*
+ * InkBoard design system.
+ * All color, gradient and shadow values live here as semantic tokens.
+ * Components only reference them through Tailwind utilities
+ * (bg-background, text-primary, border-border, ...).
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+ --font-sans: var(--font-bungee), sans-serif;
+  --font-display: var(--font-space-grotesk);
+  --font-noto: var(--font-noto), sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+
+
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(0.13 0.005 20);
+  --foreground: oklch(0.97 0.005 20);
+
+  --card: oklch(0.17 0.008 20);
+  --card-foreground: oklch(0.97 0.005 20);
+
+  --primary: oklch(0.6 0.23 25);
+  --primary-glow: oklch(0.68 0.24 28);
+  --primary-foreground: oklch(0.98 0 0);
+
+  --secondary: oklch(0.22 0.01 20);
+  --secondary-foreground: oklch(0.97 0.005 20);
+
+  --muted: oklch(0.22 0.01 20);
+  --muted-foreground: oklch(0.68 0.02 20);
+
+  --accent: oklch(0.25 0.05 25);
+  --accent-foreground: oklch(0.97 0.005 20);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.23 25);
+
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
