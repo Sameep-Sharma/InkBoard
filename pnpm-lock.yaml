@@ -36,6 +36,9 @@ importers:
 
   apps/excalidraw_fe:
     dependencies:
+      '@repo/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -52,9 +55,6 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@repo/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@tailwindcss/turbopack':
         specifier: 4.3.3
         version: 4.3.3

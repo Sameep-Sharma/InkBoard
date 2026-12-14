@@ -22,19 +22,9 @@ import {
   Wand2,
 } from "lucide-react";
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@repo/ui/components/avatar";
-import { Badge } from "@repo/ui/components/badge";
 import { Button } from "@repo/ui/components/button";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/ui/components/card";
+import { useRouter } from "next/navigation";
+
 import {
   Dialog,
   DialogContent,
@@ -43,7 +33,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@repo/ui/components/dialog";
-import { Separator } from "@repo/ui/components/separator";
 import {
   Tooltip,
   TooltipContent,
@@ -51,53 +40,17 @@ import {
   TooltipTrigger,
 } from "@repo/ui/components/tooltip";
 
-const FEATURES = [
-  {
-    icon: Users,
-    title: "Real-time Multiplayer",
-    description: "Draw together with 10ms latency and live cursor presence.",
-  },
-  {
-    icon: Maximize2,
-    title: "Infinite Vector Canvas",
-    description:
-      "Zoom, pan, and sketch without boundaries. Crisp vector exports.",
-  },
-  {
-    icon: PenTool,
-    title: "Smart Hand-Drawn Feel",
-    description:
-      "Toggle between precise CAD vectors and natural organic sketching.",
-  },
-  {
-    icon: Folder,
-    title: "Team Workspaces",
-    description:
-      "Organize boards, share links, and keep project assets in one place.",
-  },
-];
-
-const TOOLBAR_ITEMS = [
-  { id: "select", label: "Select (V)", icon: MousePointer2 },
-  { id: "pencil", label: "Sketch Pencil (P)", icon: Pencil },
-  { id: "pen", label: "Vector Pen (B)", icon: PenTool },
-  { id: "eraser", label: "Eraser (E)", icon: Eraser },
-  { id: "hand", label: "Pan Canvas (H)", icon: Hand },
-  { id: "rect", label: "Rectangle (R)", icon: Square },
-  { id: "circle", label: "Ellipse (O)", icon: Circle },
-  { id: "arrow", label: "Connector (A)", icon: ArrowRight },
-  { id: "text", label: "Text (T)", icon: Type },
-  { id: "magic", label: "Beautify Sketch (M)", icon: Wand2 },
-];
-
 export default function InkBoardLandingPage() {
   const [activeTool, setActiveTool] = useState("pencil");
   const [activeColor, setActiveColor] = useState("#8B5CF6");
   const [zoom, setZoom] = useState(100);
-
+  const router = useRouter();
   return (
     <TooltipProvider delay={150}>
-      <div className="relative min-h-screen overflow-x-hidden bg-[#09090D] text-zinc-100 selection:bg-violet-600/40 selection:text-white">
+      <div
+        className="relative min-h-screen overflow-x-hidden bg-[#09090D] text-zinc-100 selection:bg-violet-600/40 selection:text-white"
+        style={{ fontFamily: "var(--font-outfit)" }}
+      >
         {/* Subtle Dot Grid Background */}
         <div
           aria-hidden="true"
@@ -118,9 +71,6 @@ export default function InkBoardLandingPage() {
         {/* Navigation Header */}
         <header className="relative z-20 mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
           <a href="#" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 shadow-md shadow-violet-600/30 transition-transform group-hover:scale-105">
-              <PenTool className="h-6 w-6 text-white" />
-            </div>
             <span className="text-lg font-bold tracking-tight text-white">
               InkBoard
             </span>
@@ -129,12 +79,24 @@ export default function InkBoardLandingPage() {
           <div className="flex items-center gap-3">
             <Button
               size="lg"
-              variant="ghost"
+              variant="outline"
               className="h-12 px-6 text-base border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+              onClick={() => {
+                router.push("/signup");
+              }}
             >
-              Sign In
+              Sign up
             </Button>
-           
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-12 px-6 text-base border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+              onClick={() => {
+                router.push("/signin");
+              }}
+            >
+              Sign in
+            </Button>
           </div>
         </header>
 
@@ -152,23 +114,25 @@ export default function InkBoardLandingPage() {
               An infinite collaborative canvas built for visual thinking. Sketch
               wireframes, map architectures, and scribble ideas with zero
               friction and sub-10ms multiplayer latency.
-              <br />
-              <br />
-              <br />
-              <br />
-              <br />
             </p>
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
 
             {/* Hero CTAs */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Button
                 size="lg"
-                className="relative overflow-hidden h-11 bg-violet-600 px-6 text-sm font-medium text-white shadow-lg shadow-violet-600/30 transition-colors hover:bg-violet-500 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full
+                className="relative h-12 w-56 overflow-hidden bg-violet-600 px-6 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition-colors hover:bg-violet-500 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full
 "
               >
-                <Pencil className="mr-2 h-4 w-4 " />
-                Start Drawing Free
-              </Button> 
+                <span className="flex justify-between items-center gap-2 leading-none">
+                  <Pencil className="h-4 w-4 shrink-0" />
+                  <span>Start Drawing Free</span>
+                </span>
+              </Button>
 
               <Dialog>
                 <DialogTrigger />
@@ -199,8 +163,6 @@ export default function InkBoardLandingPage() {
               </Dialog>
             </div>
           </div>
-
-         
         </main>
       </div>
     </TooltipProvider>
