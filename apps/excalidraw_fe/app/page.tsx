@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState } from "react";
 import {
   ArrowRight,
@@ -127,6 +126,9 @@ export default function InkBoardLandingPage() {
                 size="lg"
                 className="relative h-12 w-56 overflow-hidden bg-violet-600 px-6 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition-colors hover:bg-violet-500 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full
 "
+                onClick={() => {
+                  router.push("/canvas");
+                }}
               >
                 <span className="flex justify-between items-center gap-2 leading-none">
                   <Pencil className="h-4 w-4 shrink-0" />
