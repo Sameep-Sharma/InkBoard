@@ -1,11 +1,12 @@
 import { WebSocketServer, type WebSocket } from "ws";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "@repo/backend-common/config";
+import { WsMessageSchema } from "@repo/common/types";
 import { prisma } from "@repo/db/client";
 
 interface User {
   ws: WebSocket;
-  rooms: string[];
+  rooms: number[];
   userId: string;
 }
 
@@ -54,36 +55,53 @@ wss.on("connection", function connection(ws, request) {
   });
 
   ws.on("message", async function message(data) {
-    const parsedData = JSON.parse(data as unknown as string); //type : "join_room", room_id:1
+    let parsedData;
+    try {
+      const raw = typeof data === "string" ? data : data.toString();
+      const result = WsMessageSchema.safeParse(JSON.parse(raw));
+      if (!result.success) {
+        return;
+      }
+      parsedData = result.data;
+    } catch {
+      return;
+    }
+
     if (parsedData.type === "join_room") {
       const user = users.find((x) => x.ws === ws);
-      user?.rooms.push(parsedData.roomId);
+      if (user && !user.rooms.includes(parsedData.roomId)) {
+        user.rooms.push(parsedData.roomId);
+      }
     }
 
     if (parsedData.type === "leave_room") {
       const user = users.find((x) => x.ws === ws);
       if (user) {
-        user.rooms = user?.rooms.filter((x) => x === parsedData.room);
+        user.rooms = user.rooms.filter((x) => x !== parsedData.roomId);
       }
     }
-    if (parsedData.type === "chat") {
-      const roomId = parsedData.roomId;
-      const message = parsedData.message;
 
-      await prisma.chat.create({
-        data:{
-          roomId,
-          message,
-          userId
-        }
-      });
+    if (parsedData.type === "chat") {
+      const { roomId, message } = parsedData;
+
+      try {
+        await prisma.chat.create({
+          data: {
+            roomId,
+            message,
+            userId,
+          },
+        });
+      } catch {
+        return;
+      }
 
       users.forEach((user) => {
         if (user.rooms.includes(roomId)) {
           user.ws.send(
             JSON.stringify({
               type: "chat",
-              message: message,
+              message,
               roomId,
             }),
           );

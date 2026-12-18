@@ -6,11 +6,16 @@ import { JWT_SECRET } from "@repo/backend-common/config";
 import {
   createUserSchema,
   CreateRoomSchema,
+  RoomIdSchema,
   SignInSchema,
 } from "@repo/common/types";
 import { prisma } from "@repo/db/client";
+import cors from "cors";
 
 const app = express();
+
+app.use(cors());
+
 app.use(express.json());
 
 app.post("/signup", async (req, res) => {
@@ -109,10 +114,14 @@ app.post("/room", middleware, async (req, res) => {
 });
 
 app.get("/chats/:roomId", async (req, res) => {
-  const roomId = Number(req.params.roomId)
+  const parsedRoomId = RoomIdSchema.safeParse(req.params.roomId);
+  if (!parsedRoomId.success) {
+    return res.status(400).json({ message: "Invalid roomId" });
+  }
+
   const messages = await prisma.chat.findMany({
     where: {
-      roomId: Number(roomId),
+      roomId: parsedRoomId.data,
     },
     orderBy: {
       id: "desc",
@@ -120,17 +129,17 @@ app.get("/chats/:roomId", async (req, res) => {
     take: 50,
   });
 
-  res.json({
-    messages,
+  return res.json({
+    messages: messages.reverse(),
   });
 });
 
 app.get("/room/:slug", async (req, res) => {
-  const slug = req.params.slug
+  const slug = req.params.slug;
   const room = await prisma.room.findFirst({
     where: {
       slug,
-    }
+    },
   });
 
   res.json({
