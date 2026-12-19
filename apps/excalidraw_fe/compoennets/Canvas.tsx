@@ -1,39 +1,42 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { initDraw } from "@/draw";
+import { IconButton } from "./IconButton";
+import { Circle, Pencil, RectangleHorizontal } from "lucide-react";
+
+export type Tool = "pencil" | "rect" | "circle";
 
 export function Canvas({ roomId, socket }: { roomId: string; socket: WebSocket }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [tool, setTool] = useState<Tool>("rect");
+  const toolRef = useRef<Tool>(tool);
+
+  useEffect(() => {
+    toolRef.current = tool;
+  }, [tool]);
 
   useEffect(() => {
     if (!canvasRef.current || !roomId || !socket) return;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
-
     if (!ctx) return;
 
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
     const start = () => {
-      initDraw(ctx, canvas, roomId, socket)
+      initDraw(ctx, canvas, roomId, socket, toolRef)
         .then((fn) => {
-          if (cancelled) {
-            fn?.();
-          } else {
-            cleanup = fn;
-          }
+          if (cancelled) fn?.();
+          else cleanup = fn;
         })
         .catch(console.error);
     };
 
-    if (socket.readyState === WebSocket.OPEN) {
-      start();
-    } else {
-      socket.addEventListener("open", start, { once: true });
-    }
+    if (socket.readyState === WebSocket.OPEN) start();
+    else socket.addEventListener("open", start, { once: true });
 
     return () => {
       cancelled = true;
@@ -43,13 +46,24 @@ export function Canvas({ roomId, socket }: { roomId: string; socket: WebSocket }
   }, [roomId, socket]);
 
   return (
-    <div>
+    <div className="h-screen overflow-hidden">
       <canvas
         ref={canvasRef}
-        width={2080}
-        height={1080}
-        className="border border-black"
+        width={window.innerWidth}
+        height={window.innerHeight}
+        className="block"
       />
+      <TopBar tool={tool} setTool={setTool} />
     </div>
   );
 }
+
+function TopBar({ tool, setTool }: { tool: Tool; setTool: (t: Tool) => void }) {
+  return (
+    <div style={{ position: "fixed", top: 10, left: 10, zIndex: 10, display: "flex", gap: 8 }}>
+      <IconButton icon={Pencil} active={tool === "pencil"} onClick={() => setTool("pencil")} />
+      <IconButton icon={RectangleHorizontal} active={tool === "rect"} onClick={() => setTool("rect")} />
+      <IconButton icon={Circle} active={tool === "circle"} onClick={() => setTool("circle")} />
+    </div>
+  );
+}          

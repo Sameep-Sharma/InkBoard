@@ -70,7 +70,7 @@ export default function InkBoardLandingPage() {
         {/* Navigation Header */}
         <header className="relative z-20 mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
           <a href="#" className="flex items-center gap-2.5 group">
-            <span className="text-lg font-bold tracking-tight text-white">
+            <span className="text-3xl font-bold tracking-tight text-white">
               InkBoard
             </span>
           </a>
@@ -103,7 +103,6 @@ export default function InkBoardLandingPage() {
         <main className="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-20">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-[54px] md:leading-[1.12]">
-              Where teams think in ink.
               <span className="mt-1 block bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">
                 Draw, diagram, and brainstorm together in real-time.
               </span>
@@ -116,12 +115,9 @@ export default function InkBoardLandingPage() {
             </p>
             <br />
             <br />
-            <br />
-            <br />
-            <br />
 
             {/* Hero CTAs */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-3.5">
               <Button
                 size="lg"
                 className="relative h-12 w-56 overflow-hidden bg-violet-600 px-6 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition-colors hover:bg-violet-500 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full
@@ -130,7 +126,7 @@ export default function InkBoardLandingPage() {
                   router.push("/canvas");
                 }}
               >
-                <span className="flex justify-between items-center gap-2 leading-none">
+                <span className="flex items-center justify-center gap-2 leading-none">
                   <Pencil className="h-4 w-4 shrink-0" />
                   <span>Start Drawing Free</span>
                 </span>

@@ -1,5 +1,4 @@
 import axios from "axios";
-import { CircleLetterZ } from "lucide-react";
 import { HTTP_BACKEND } from "@/config";
 
 type Shape =

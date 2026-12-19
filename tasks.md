@@ -19,5 +19,11 @@
 - [x] Complete the HTTP backend routes.
 - [x] Write the WS layer room management, broadcast messages.
 - [x] HTTP route to get last 50 chats.
-- [x] Frontend.
+- [x] Drawing Rect logic.
+- [x] Canvas.
+- [x] Connect to the WebSocket server.
+- [ ] Add circle/line/pointer.
+- [ ] .
+- [ ] .
+
 
