@@ -79,17 +79,27 @@ export default function InkBoardLandingPage() {
             <Button
               size="lg"
               variant="outline"
-              className="h-12 px-6 text-base border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+              className="relative cursor-pointer overflow-hidden rounded-lg border bg-black px-6 py-2 text-white before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full"
               onClick={() => {
-                router.push("/signup");
+                router.push("/join-room");
               }}
             >
-              Sign up
+              Join a Room
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="h-12 px-6 text-base border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+              className="relative cursor-pointer overflow-hidden rounded-lg border bg-black px-6 py-2 text-white before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full"
+              onClick={() => {
+                router.push("/signin");
+              }}
+            >
+              Sign Up
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="relative cursor-pointer overflow-hidden rounded-lg border bg-black px-6 py-2 text-white before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full"
               onClick={() => {
                 router.push("/signin");
               }}

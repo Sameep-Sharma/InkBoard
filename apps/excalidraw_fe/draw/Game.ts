@@ -1,5 +1,5 @@
 import { getExistingShapes } from "./http";
-import type { Tool } from "@/compoennets/Canvas"; // CHANGED: type-only import
+import type { Tool } from "@/compoennets/Canvas";
 
 type Shape =
   | {
@@ -32,7 +32,7 @@ export class Game {
   private clicked = false;
   private startX = 0;
   private startY = 0;
-  private selectedTool: Tool = "rect"; // CHANGED: matches Canvas's initial tool
+  private selectedTool: Tool = "rect";
 
   constructor(canvas: HTMLCanvasElement, roomId: string, socket: WebSocket) {
     this.canvas = canvas;
@@ -45,7 +45,6 @@ export class Game {
     this.initMouseHandlers();
   }
 
-  // CHANGED: was empty, and the parameter type didn't match Tool
   setTool(tool: Tool) {
     this.selectedTool = tool;
   }
@@ -118,7 +117,7 @@ export class Game {
     const width = e.clientX - this.startX;
     const height = e.clientY - this.startY;
 
-    const selectedTool = this.selectedTool; // CHANGED: removed the needless @ts-ignore
+    const selectedTool = this.selectedTool;
     let shape: Shape | null = null;
     if (selectedTool === "rect") {
       shape = {
@@ -135,21 +134,28 @@ export class Game {
         centy: this.startY + height / 2,
         radius: Math.max(Math.abs(width), Math.abs(height)) / 2,
       };
+    } else if (selectedTool === "line") {
+      shape = {
+        type: "stroke",
+        startX: this.startX,
+        startY: this.startY,
+        endX: e.clientX,
+        endY: e.clientY,
+      };
     } else {
-      //TODO:add stroke logic
+      //TODO:add pencil logic
     }
     if (!shape) return;
 
     this.existingShapes.push(shape);
     this.clearCanvas();
-    const numericRoomId = Number(this.roomId);
-    if (!Number.isInteger(numericRoomId) || numericRoomId <= 0) return;
+    // CHANGED: removed the numericRoomId check, room ids are 16-char strings now
     if (this.socket.readyState === WebSocket.OPEN) {
       this.socket.send(
         JSON.stringify({
           type: "chat",
           message: JSON.stringify(shape),
-          roomId: numericRoomId,
+          roomId: this.roomId, // CHANGED: string, not a number
         }),
       );
     }
@@ -161,7 +167,7 @@ export class Game {
       const height = e.clientY - this.startY;
       this.clearCanvas();
       this.ctx.strokeStyle = "rgba(255,255,255)";
-      const selectedTool = this.selectedTool; // CHANGED: removed @ts-ignore
+      const selectedTool = this.selectedTool;
       if (selectedTool === "rect") {
         this.ctx.strokeRect(this.startX, this.startY, width, height);
       } else if (selectedTool === "circle") {
@@ -170,6 +176,12 @@ export class Game {
         const radius = Math.max(Math.abs(width), Math.abs(height)) / 2;
         this.ctx.beginPath();
         this.ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        this.ctx.stroke();
+        this.ctx.closePath();
+      } else if (selectedTool === "line") {
+        this.ctx.beginPath();
+        this.ctx.moveTo(this.startX, this.startY);
+        this.ctx.lineTo(e.clientX, e.clientY);
         this.ctx.stroke();
         this.ctx.closePath();
       }

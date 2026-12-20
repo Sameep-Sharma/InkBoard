@@ -11,6 +11,7 @@ import {
 } from "@repo/common/types";
 import { prisma } from "@repo/db/client";
 import cors from "cors";
+import { randomBytes } from "crypto";
 
 const app = express();
 
@@ -85,30 +86,21 @@ app.post("/signin", async (req, res) => {
   return res.json({ token });
 });
 
-app.post("/room", middleware, async (req, res) => {
-  const parsedData = CreateRoomSchema.safeParse(req.body);
-
-  if (!parsedData.success) {
-    res.json({
-      message: "Incorrect data ",
-    });
-    return;
-  }
-  //@ts-ignore
-  const userId = req.userId;
+app.post("/room", async (req, res) => {
   try {
+    const id = randomBytes(8).toString("hex"); 
     const room = await prisma.room.create({
       data: {
-        slug: parsedData.data.name,
-        adminId: userId,
+        id, 
+        
       },
     });
-    res.json({
+    return res.json({
       roomId: room.id,
     });
   } catch (error) {
-    res.json({
-      message: "Room already exists",
+    return res.status(500).json({
+      message: "Could not create room",
     });
   }
 });

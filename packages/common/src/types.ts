@@ -16,22 +16,13 @@ export const CreateRoomSchema = z.object({
   name: z.string().min(1).max(50),
 })
 
-export const RoomIdSchema = z
-  .union([z.number(), z.string().regex(/^\d+$/).transform(Number)])
-  .pipe(z.number().int().positive());
-
+export const RoomIdSchema = z.string().regex(/^[a-f0-9]{16}$/);
 export const WsMessageSchema = z.discriminatedUnion("type", [
-  z.object({
-    type: z.literal("join_room"),
-    roomId: RoomIdSchema,
-  }),
-  z.object({
-    type: z.literal("leave_room"),
-    roomId: RoomIdSchema,
-  }),
+  z.object({ type: z.literal("join_room"), roomId: RoomIdSchema }),
+  z.object({ type: z.literal("leave_room"), roomId: RoomIdSchema }),
   z.object({
     type: z.literal("chat"),
     roomId: RoomIdSchema,
-    message: z.string().min(1),
+    message: z.string(),
   }),
 ]);

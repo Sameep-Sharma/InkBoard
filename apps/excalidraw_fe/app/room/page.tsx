@@ -10,15 +10,14 @@ import { useRouter } from "next/navigation";
 export default function CreateRoom() {
   const [roomName, setRoomName] = useState("");
   const router = useRouter();
-  async function submit() {
-    const res = await axios.post(
-      `${HTTP_BACKEND}/room`,
-      { name: roomName },
-      { headers: { Authorization: localStorage.getItem("token") ?? "" } },
-    );
-
+ async function submit() {
+  try {
+    const res = await axios.post(`${HTTP_BACKEND}/room`);
     router.push(`/canvas/${res.data.roomId}`);
+  } catch (err) {
+    console.error(err);
   }
+}
   return (
     <div className="h-screen w-screen bg-black flex items-center justify-center">
       <div className="flex flex-col gap-4">

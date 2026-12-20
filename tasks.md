@@ -26,7 +26,7 @@
 
 - [x] Wire `AuthPage.tsx` to `/signup` and `/signin` (matching `username`, `email`, `password`, `name` schemas) and store JWT in `localStorage`.
 - [x] Replace the hardcoded JWT in `RoomCanvas.tsx` with the logged-in user's token and redirect to `/signin` when missing.
-- [ ] Add room dashboard (list/create/join rooms) and `GET /rooms` endpoint; fix landing page `"Start Drawing Free"` link (`/canvas` currently 404s).
+- [x] Add room dashboard (list/create/join rooms) and `GET /rooms` endpoint; fix landing page `"Start Drawing Free"` link (`/canvas` currently 404s).
 - [ ] Implement freehand `pencil` tool in `draw/Game.ts` using `points: { x: number; y: number }[]` (with live `mousemove` preview).
 - [ ] Add line, arrow, text, and eraser/delete/move/clear tools with shape IDs and backend delete/update sync.
 - [ ] Remove/replace the `take: 50` limit on `GET /chats/:roomId` so older shapes do not disappear on refresh (consider pagination or a dedicated `Shape` table).
