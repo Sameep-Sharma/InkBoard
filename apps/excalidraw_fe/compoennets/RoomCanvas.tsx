@@ -10,7 +10,7 @@ export function RoomCanvas({ roomId }: { roomId: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    const ws = new WebSocket(`${WS_URL}?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJiNzM5YWE2Zi1jOTllLTQ2Y2QtOGViZC1lMzRhMDg4MzRhZTQiLCJpYXQiOjE3OTc3MDY2NzAsImV4cCI6MTc5NzcxMDI3MH0.fcg67Y5RJXf2aYefkZ7Cctgc9TUaYD__t9FTekE7Ank`);
+    const ws = new WebSocket(`${WS_URL}?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJiNzM5YWE2Zi1jOTllLTQ2Y2QtOGViZC1lMzRhMDg4MzRhZTQiLCJpYXQiOjE3OTc3NTQ1NTQsImV4cCI6MTc5Nzc1ODE1NH0.xK0z_B8w7i30vJuovKSjO5jkmKMyNF4cpKrYroIXSWg`);
 
     ws.onopen = () => {
       if (cancelled) {

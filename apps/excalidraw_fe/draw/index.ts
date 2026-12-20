@@ -14,6 +14,12 @@ type Shape =
       centx: number;
       centy: number;
       radius: number;
+    } |{
+      type:"stroke";
+      startX:number;
+      startY:number;
+      endX:number;
+      endY:number
     };
 
 export async function initDraw(
@@ -62,13 +68,32 @@ export async function initDraw(
     clicked = false;
     const width = e.clientX - startX;
     const height = e.clientY - startY;
-    const shape: Shape = {
-      type: "rect",
-      x: startX,
-      y: startY,
-      width,
-      height,
-    };
+
+    // CHANGED: build the shape based on the selected tool
+    //@ts-ignore
+    const selectedTool = window.setTool;
+    let shape: Shape | null =null;
+    if (selectedTool === "rect") {
+      shape = {
+        type: "rect",
+        x: startX,
+        y: startY,
+        width,
+        height,
+      };
+    } else if (selectedTool === "circle") {
+      shape = {
+        type: "circle",
+        centx: startX + width / 2,
+        centy: startY + height / 2,
+        radius: Math.max(Math.abs(width), Math.abs(height)) / 2,
+      };
+    } else {
+      //TODO:add stroke logic
+    }
+    if(!shape)
+        return;
+
     existingShapes.push(shape);
     clearCanvas(existingShapes, ctx, canvas);
     const numericRoomId = Number(roomId);
@@ -89,7 +114,24 @@ export async function initDraw(
       const height = e.clientY - startY;
       clearCanvas(existingShapes, ctx, canvas);
       ctx.strokeStyle = "rgba(255,255,255)";
-      ctx.strokeRect(startX, startY, width, height);
+      //@ts-ignore
+      const selectedTool = window.setTool
+      if(selectedTool === "rect"){
+        ctx.strokeRect(startX, startY, width, height);
+      }
+      else if(selectedTool === "circle"){
+        const centerX =startX +  width/2;
+        const centerY = startY +  height/2;
+        const radius = Math.max(Math.abs(width), Math.abs(height))/2; // CHANGED: Math.abs
+        ctx.beginPath()
+        ctx.arc(centerX,centerY,radius,0,Math.PI*2) // CHANGED: centerY
+        ctx.stroke();
+        ctx.closePath()
+      }
+      else{
+
+      }
+      
     }
   };
 
@@ -115,9 +157,14 @@ function clearCanvas(
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   existingShapes.map((shape) => {
+    ctx.strokeStyle = "rgba(255,255,255)";
     if (shape.type === "rect") {
-      ctx.strokeStyle = "rgba(255,255,255)";
       ctx.strokeRect(shape.x, shape.y, shape.width, shape.height);
+    } else if (shape.type === "circle") { // CHANGED: draw saved circles
+      ctx.beginPath();
+      ctx.arc(shape.centx, shape.centy, shape.radius, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.closePath();
     }
   });
 }
