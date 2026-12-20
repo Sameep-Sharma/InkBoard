@@ -1,48 +1,40 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { initDraw } from "@/draw";
 import { IconButton } from "./IconButton";
-import { Circle, LineChart, Pencil, PenLineIcon, RectangleHorizontal } from "lucide-react";
+import { Circle, PenLineIcon, RectangleHorizontal } from "lucide-react";
+import { Game } from "@/draw/Game";
 
 export type Tool = "pencil" | "rect" | "circle";
 
 export function Canvas({ roomId, socket }: { roomId: string; socket: WebSocket }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [game, setGame] = useState<Game>();
   const [tool, setTool] = useState<Tool>("rect");
 
-  // CHANGED: store the current tool value (not the setter function)
+  // CHANGED: pushes the selected tool into the Game instance
   useEffect(() => {
-    //@ts-ignore
-    window.setTool = tool;
-  }, [tool]);
+    game?.setTool(tool);
+  }, [tool, game]);
 
   useEffect(() => {
     if (!canvasRef.current || !roomId || !socket) return;
 
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let cancelled = false;
-    let cleanup: (() => void) | undefined;
+    let g: Game | undefined; // CHANGED: keep a local ref so cleanup can destroy it
 
     const start = () => {
-      initDraw(ctx, canvas, roomId, socket)
-        .then((fn) => {
-          if (cancelled) fn?.();
-          else cleanup = fn;
-        })
-        .catch(console.error);
+      g = new Game(canvas, roomId, socket);
+      setGame(g);
     };
 
     if (socket.readyState === WebSocket.OPEN) start();
     else socket.addEventListener("open", start, { once: true });
 
     return () => {
-      cancelled = true;
       socket.removeEventListener("open", start);
-      cleanup?.();
+      g?.destroy(); // CHANGED: removes the canvas listeners
+      setGame(undefined);
     };
   }, [roomId, socket]);
 
