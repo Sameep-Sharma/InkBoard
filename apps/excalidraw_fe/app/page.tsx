@@ -91,7 +91,7 @@ export default function InkBoardLandingPage() {
               variant="outline"
               className="relative cursor-pointer overflow-hidden rounded-lg border bg-black px-6 py-2 text-white before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/30 before:to-transparent before:transition-transform before:duration-1000 before:ease-in-out hover:before:translate-x-full"
               onClick={() => {
-                router.push("/signin");
+                router.push("/signup");
               }}
             >
               Sign Up

@@ -27,6 +27,17 @@ function checkUser(token: string): string | null {
     return null;
   }
 }
+function isMember(ws: WebSocket, roomId: string) {
+  const u = users.find((x) => x.ws === ws);
+  return !!u && u.rooms.includes(roomId);
+}
+
+function broadcast(roomId: string, payload: object, except: WebSocket) {
+  const data = JSON.stringify(payload);
+  users.forEach((u) => {
+    if (u.ws !== except && u.rooms.includes(roomId)) u.ws.send(data);
+  });
+}
 
 wss.on("connection", function connection(ws, request) {
   const url = request.url ?? "";
@@ -89,36 +100,51 @@ wss.on("connection", function connection(ws, request) {
     }
 
     if (parsedData.type === "chat") {
-      const { roomId, message } = parsedData;
-
-      // CHANGED: only members of the room can write to it
-      const sender = users.find((x) => x.ws === ws);
-      if (!sender || !sender.rooms.includes(roomId)) return;
+      const { roomId, message, shapeId } = parsedData;
+      if (!isMember(ws, roomId)) return;
 
       try {
         await prisma.chat.create({
-          data: {
-            roomId,
-            message,
-            userId, // null for guests
-          },
+          data: { roomId, message, shapeId, userId }, // CHANGED: shapeId
         });
       } catch {
         return;
       }
+      broadcast(roomId, { type: "chat", message, roomId }, ws);
+    }
+    if (parsedData.type === "update_shape") {
+      const { roomId, shapeId, message } = parsedData;
+      if (!isMember(ws, roomId)) return;
+      try {
+        await prisma.chat.updateMany({
+          where: { roomId, shapeId },
+          data: { message },
+        });
+      } catch {
+        return;
+      }
+      broadcast(roomId, { type: "update_shape", roomId, shapeId, message }, ws);
+    }
+    if (parsedData.type === "delete_shape") {
+      const { roomId, shapeId } = parsedData;
+      if (!isMember(ws, roomId)) return;
+      try {
+        await prisma.chat.deleteMany({ where: { roomId, shapeId } });
+      } catch {
+        return;
+      }
+      broadcast(roomId, { type: "delete_shape", roomId, shapeId }, ws);
+    }
 
-      users.forEach((user) => {
-        // CHANGED: skip the sender, who already drew the shape locally
-        if (user.ws !== ws && user.rooms.includes(roomId)) {
-          user.ws.send(
-            JSON.stringify({
-              type: "chat",
-              message,
-              roomId,
-            }),
-          );
-        }
-      });
+    if (parsedData.type === "clear") {
+      const { roomId } = parsedData;
+      if (!isMember(ws, roomId)) return;
+      try {
+        await prisma.chat.deleteMany({ where: { roomId } });
+      } catch {
+        return;
+      }
+      broadcast(roomId, { type: "clear", roomId }, ws);
     }
   });
 });
